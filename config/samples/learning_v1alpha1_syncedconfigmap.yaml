@@ -1,0 +1,20 @@
+apiVersion: learning.aca.com/v1alpha1
+kind: SyncedConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/name: configmap-syncer-controller
+    app.kubernetes.io/managed-by: kustomize
+  name: syncedconfigmap-sample
+spec:
+  data:
+    config.properties: | 
+      databaseUrl="postgresql://my-db.com:5432"
+      password="${PASSWORD}"
+  namespaces:
+    - kaap
+    - ckad-helm
+    - opencost
+  namespaceOverride:
+    - name: my-configs-1
+      namespace: kaap
+
